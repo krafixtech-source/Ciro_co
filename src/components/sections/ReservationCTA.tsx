@@ -19,6 +19,7 @@ export const ReservationCTA: React.FC = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [bookingSuccess, setBookingSuccess] = useState(false);
+  const [mailDispatched, setMailDispatched] = useState<boolean | null>(null);
 
   useEffect(() => {
     // Set min date input to today
@@ -98,10 +99,16 @@ export const ReservationCTA: React.FC = () => {
     }
 
     setIsSubmitting(true);
+    setMailDispatched(null);
     try {
-      await submitReservation(formData);
+      const result = await submitReservation(formData);
+      setMailDispatched(result.success);
+      if (!result.success) {
+        console.error('Reservation notification failed:', result.error);
+      }
     } catch (err) {
       console.error('Reservation submission error:', err);
+      setMailDispatched(false);
     } finally {
       setIsSubmitting(false);
       setBookingSuccess(true);
@@ -110,6 +117,7 @@ export const ReservationCTA: React.FC = () => {
 
   const handleReset = () => {
     setBookingSuccess(false);
+    setMailDispatched(null);
     setFormData(prev => ({
       ...prev,
       name: '',
@@ -343,10 +351,16 @@ export const ReservationCTA: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="mt-4 p-2.5 bg-emerald-50 border border-emerald-300 rounded text-[11px] font-mono text-emerald-800 w-full flex items-center justify-center gap-2">
-                  <span>✉️</span>
-                  <span>Notification dispatched via Resend</span>
-                </div>
+                {mailDispatched ? (
+                  <div className="mt-4 p-2.5 bg-emerald-50 border border-emerald-300 rounded text-[11px] font-mono text-emerald-800 w-full flex items-center justify-center gap-2">
+                    <span>✉️</span>
+                    <span>Notification sent to Ciro Co.</span>
+                  </div>
+                ) : (
+                  <div className="mt-4 p-2.5 bg-amber-50 border border-amber-300 rounded text-[11px] font-mono text-amber-900 w-full text-center">
+                    Booking saved — call <a href="tel:+919982199988" className="underline font-bold">+91 99821 99988</a> for immediate confirmation
+                  </div>
+                )}
 
                 <button
                   onClick={handleReset}

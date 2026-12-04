@@ -44,7 +44,7 @@ if (empty($apiKey)) {
     echo json_encode(['error' => 'Mail service is not configured (missing RESEND_API_KEY)']);
     exit();
 }
-$toEmail = getenv('RESERVATION_NOTIFICATION_EMAIL') ?: 'krafixtech@gmail.com';
+$toEmail = getenv('RESERVATION_NOTIFICATION_EMAIL') ?: 'cirocoindia@gmail.com';
 $fromEmail = getenv('RESERVATION_FROM_EMAIL') ?: 'onboarding@resend.dev';
 
 $vibeLabel = ($vibe === 'both') ? 'Both Worlds (Italian & Mexican)' : strtoupper($vibe) . ' FOCUS';

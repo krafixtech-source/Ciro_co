@@ -37,7 +37,7 @@ export default async function handler(req: any, res: any) {
       console.error('RESEND_API_KEY is not configured in environment variables');
       return res.status(500).json({ error: 'Mail service is not configured (missing RESEND_API_KEY)' });
     }
-    const toEmail = process.env.RESERVATION_NOTIFICATION_EMAIL || 'krafixtech@gmail.com';
+    const toEmail = process.env.RESERVATION_NOTIFICATION_EMAIL || 'cirocoindia@gmail.com';
     const fromEmail = process.env.RESERVATION_FROM_EMAIL || 'onboarding@resend.dev';
 
     let formattedDate = date;

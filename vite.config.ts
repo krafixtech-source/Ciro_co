@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const apiKey = env.RESEND_API_KEY || process.env.RESEND_API_KEY || ''
-  const toEmail = env.RESERVATION_NOTIFICATION_EMAIL || process.env.RESERVATION_NOTIFICATION_EMAIL || 'krafixtech@gmail.com'
+  const toEmail = env.RESERVATION_NOTIFICATION_EMAIL || process.env.RESERVATION_NOTIFICATION_EMAIL || 'cirocoindia@gmail.com'
   const fromEmail = env.RESERVATION_FROM_EMAIL || process.env.RESERVATION_FROM_EMAIL || 'onboarding@resend.dev'
 
   return {
