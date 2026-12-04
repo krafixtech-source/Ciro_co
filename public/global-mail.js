@@ -1,7 +1,7 @@
 /**
  * Ciro Co. Global Mail Utility (Pure Client-Side JS via FormSubmit AJAX)
  * Sends table reservation notifications directly to cirocoindia@gmail.com
- * without requiring any backend server, PHP, or API keys.
+ * without requiring any backend server or third-party setup.
  */
 (function (global) {
   'use strict';
@@ -38,26 +38,26 @@
     var guestsLabel = data.guests === '1' ? '1 Guest' : data.guests + ' Guests';
     var formattedDate = formatDateDisplay(data.date);
     var subject =
-      'New Table Reservation: ' +
+      '🛎️ New Table Reservation: ' +
       data.name +
       ' (' +
       guestsLabel +
-      ') - ' +
-      data.date +
+      ') — ' +
+      formattedDate +
       ' at ' +
       data.time;
 
     var payload = {
-      'Guest Name': data.name,
-      'Phone Number': '+91 ' + data.phone,
-      'Guest Email': data.email ? data.email : 'Not provided',
-      'Party Size': guestsLabel,
-      'Dining Vibe': formatVibe(data.vibe),
-      'Reservation Date': formattedDate + ' (' + data.date + ')',
-      'Time Slot': data.time,
-      'Submitted At': new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST',
+      'CIRO CO. • RESERVATION': 'NEW BOOKING CONFIRMED',
+      '📅 Schedule': formattedDate + ' at ' + data.time,
+      '👥 Party Size': guestsLabel,
+      '👤 Guest Name': data.name,
+      '📞 Phone / Call': '+91 ' + data.phone,
+      '✉️ Guest Email': data.email && data.email.trim() ? data.email.trim() : 'Not provided',
+      '✨ Dining Vibe': formatVibe(data.vibe),
+      '🕒 Received At': new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }) + ' IST',
       _subject: subject,
-      _template: 'table',
+      _template: 'box',
       _captcha: 'false',
     };
 
@@ -113,6 +113,5 @@
     sendReservation: sendReservation,
   };
 
-  // Global shorthand helper
   global.sendReservationMail = sendReservation;
 })(typeof window !== 'undefined' ? window : globalThis);
