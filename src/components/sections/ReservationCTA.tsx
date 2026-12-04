@@ -195,6 +195,7 @@ export const ReservationCTA: React.FC = () => {
                   <input
                     type="text"
                     id="res-name"
+                    name="name"
                     value={formData.name}
                     onChange={handleChange}
                     className="w-full px-4 py-3 border-2 border-ciro-dark bg-ciro-light font-sans font-bold text-xs uppercase tracking-wider outline-none focus:bg-white focus:border-ciro-olive"
@@ -210,6 +211,7 @@ export const ReservationCTA: React.FC = () => {
                     <input
                       type="tel"
                       id="res-phone"
+                      name="phone"
                       value={formData.phone}
                       onChange={handleChange}
                       className="w-full px-4 py-3 border-2 border-ciro-dark bg-ciro-light font-sans font-bold text-xs uppercase tracking-wider outline-none focus:bg-white focus:border-ciro-olive"
@@ -226,6 +228,7 @@ export const ReservationCTA: React.FC = () => {
                     <input
                       type="email"
                       id="res-email"
+                      name="email"
                       value={formData.email}
                       onChange={handleChange}
                       className="w-full px-4 py-3 border-2 border-ciro-dark bg-ciro-light font-sans font-bold text-xs tracking-wider outline-none focus:bg-white focus:border-ciro-olive"
@@ -241,6 +244,7 @@ export const ReservationCTA: React.FC = () => {
                     <label htmlFor="res-guests" className="font-display font-extrabold text-[10px] uppercase tracking-wider">Guests</label>
                     <select
                       id="res-guests"
+                      name="guests"
                       value={formData.guests}
                       onChange={handleChange}
                       className="w-full px-4 py-3 border-2 border-ciro-dark bg-ciro-light font-sans font-bold text-xs uppercase tracking-wider outline-none focus:bg-white focus:border-ciro-olive cursor-pointer"
@@ -259,6 +263,7 @@ export const ReservationCTA: React.FC = () => {
                     <label htmlFor="res-vibe" className="font-display font-extrabold text-[10px] uppercase tracking-wider">Vibe</label>
                     <select
                       id="res-vibe"
+                      name="vibe"
                       value={formData.vibe}
                       onChange={handleChange}
                       className="w-full px-4 py-3 border-2 border-ciro-dark bg-ciro-light font-sans font-bold text-xs uppercase tracking-wider outline-none focus:bg-white focus:border-ciro-olive cursor-pointer"
@@ -278,6 +283,7 @@ export const ReservationCTA: React.FC = () => {
                     <input
                       type="date"
                       id="res-date"
+                      name="date"
                       value={formData.date}
                       onChange={handleChange}
                       className="w-full px-4 py-3 border-2 border-ciro-dark bg-ciro-light font-sans font-bold text-xs uppercase tracking-wider outline-none focus:bg-white focus:border-ciro-olive cursor-pointer"
@@ -289,6 +295,7 @@ export const ReservationCTA: React.FC = () => {
                     <label htmlFor="res-time" className="font-display font-extrabold text-[10px] uppercase tracking-wider">Time Slot</label>
                     <select
                       id="res-time"
+                      name="time"
                       value={formData.time}
                       onChange={handleChange}
                       className="w-full px-4 py-3 border-2 border-ciro-dark bg-ciro-light font-sans font-bold text-xs uppercase tracking-wider outline-none focus:bg-white focus:border-ciro-olive cursor-pointer"
