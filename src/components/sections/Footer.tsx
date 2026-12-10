@@ -22,8 +22,9 @@ export const Footer: React.FC = () => {
             </span>
           </div>
 
-          <div className="mt-8 font-sans font-semibold text-xs text-ciro-dark/40 tracking-wider">
-            &copy; 2026 CIRO CO. ALL RIGHTS RESERVED.
+          <div className="mt-8 font-sans font-semibold text-xs text-ciro-dark/40 tracking-wider space-y-1">
+            <p>&copy; 2026 CIRO CO. ALL RIGHTS RESERVED.</p>
+            <p className="text-ciro-dark/60 uppercase">Nakwal Hospitality Private Limited</p>
           </div>
         </div>
 
