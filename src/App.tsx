@@ -5,7 +5,6 @@ import CustomCursor from './components/CustomCursor';
 import FloatingNav from './components/FloatingNav';
 import Hero from './components/sections/Hero';
 import BrandIntro from './components/sections/BrandIntro';
-import PizzaShowcaseHero from './components/sections/PizzaShowcaseHero';
 import ItalianMexican from './components/sections/ItalianMexican';
 import CustardUbeEditorial from './components/sections/CustardUbeEditorial';
 import WideVideoSection from './components/sections/WideVideoSection';
@@ -147,9 +146,6 @@ export const App: React.FC = () => {
 
             {/* DISCOVER */}
             <BrandIntro />
-
-            {/* ROTATIONAL PIZZA SHOWCASE HERO CAROUSEL */}
-            <PizzaShowcaseHero />
 
             {/* COLLISION - Split Screen converging */}
             <ItalianMexican />
